@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URL Shortener</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f0f0f;
+      color: #f0f0f0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 12px;
+      padding: 40px;
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .header img {
+      width: 36px;
+      height: 36px;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    p.subtitle {
+      color: #888;
+      font-size: 14px;
+      margin-bottom: 28px;
+      margin-top: 6px;
+    }
+
+    input[type="url"] {
+      width: 100%;
+      padding: 12px 16px;
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 8px;
+      color: #f0f0f0;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="url"]:focus {
+      border-color: #555;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px;
+      background: #f0f0f0;
+      color: #0f0f0f;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: #d0d0d0;
+    }
+
+    .result {
+      margin-top: 24px;
+      padding: 16px;
+      background: #111;
+      border: 1px solid #2a2a2a;
+      border-radius: 8px;
+    }
+
+    .result-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 10px;
+    }
+
+    .result-label img {
+      width: 16px;
+      height: 16px;
+      opacity: 0.7;
+    }
+
+    .result-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .result-link a {
+      color: #a0c4ff;
+      font-size: 16px;
+      word-break: break-all;
+      flex: 1;
+    }
+
+    .copy-btn {
+      width: auto;
+      margin-top: 0;
+      padding: 6px 8px;
+      background: #2a2a2a;
+      color: #f0f0f0;
+      border: 1px solid #333;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: #333;
+    }
+
+    .copy-btn img {
+      width: 14px;
+      height: 14px;
+    }
+
+    .error {
+      margin-top: 16px;
+      color: #ff6b6b;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <img src="{{ url_for('static', filename='logo.png') }}" alt="logo">
+      <h1>URL Shortener</h1>
+    </div>
+    <p class="subtitle">Skráť dlhý odkaz na jednoduchý link.</p>
+
+    <form method="POST">
+      <input type="url" name="url" placeholder="https://example.com/dlhy-odkaz" required>
+      <button type="submit">Skrátiť</button>
+    </form>
+
+    {% if error %}
+      <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if short_url %}
+      <div class="result">
+        <div class="result-label">
+          <img src="{{ url_for('static', filename='arrow.png') }}" alt="">
+          Tvoj skrátený link:
+        </div>
+        <div class="result-link">
+          <a href="{{ short_url }}" target="_blank">{{ short_url }}</a>
+          <button class="copy-btn" onclick="navigator.clipboard.writeText('{{ short_url }}'); this.innerText='Skopírované'">
+            <img src="{{ url_for('static', filename='copy.png') }}" alt="">
+            Kopírovať
+          </button>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>
